@@ -248,3 +248,52 @@ body.lb-open .dm{display:none}
   .dm svg{width:21px;height:21px}
   .dm span{font-size:9px}
 }
+
+/* ===== Mobile fix (2026-12-17): full width, hamburger, hero text box frame, neat DM ===== */
+.menu-btn{display:none}
+.hero-copy{margin-top:22px;border:1px solid rgba(201,164,91,.6);border-radius:16px}
+.dm{transition:background .2s,opacity .3s ease,visibility .3s}
+.dm.dm-hide{opacity:0;visibility:hidden;pointer-events:none}
+
+@media (max-width:700px){
+  body{padding-right:0}
+  .top{margin-right:0;padding-right:0}
+  .wrap{width:calc(100% - 36px)}
+  .top-in{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:64px}
+  .menu-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:none;border:1px solid rgba(201,164,91,.55);border-radius:10px;cursor:pointer;padding:0;flex:none}
+  .menu-btn span{display:block;width:20px;height:1.5px;background:var(--gold-l);transition:transform .25s,opacity .2s}
+  .menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid rgba(201,164,91,.3);padding:6px 18px 14px;box-shadow:0 14px 24px rgba(0,0,0,.35)}
+  .nav.open{display:flex}
+  .nav a{font-size:14px;letter-spacing:.2em;padding:14px 2px;border-bottom:1px solid rgba(201,164,91,.14)}
+  .nav a:last-child{border-bottom:0}
+  .hero-copy{margin-top:16px;padding:28px 22px 30px;border-radius:16px}
+  .hero-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-cta .btn{text-align:center}
+  .dm{width:50px;height:50px;right:14px;bottom:16px;padding:0;border-radius:14px;justify-content:center}
+  .dm svg{width:25px;height:25px}
+  .dm span{display:none}
+}
+@media (max-width:370px){
+  .wrap{width:calc(100% - 32px)}
+  .brand-name{font-size:18px}
+  .hero-title h1{font-size:40px}
+}
+
+/* ===== Script accent: Yellowtail, only for his name (header, hero, footer) ===== */
+@font-face{font-family:'Yellowtail';src:url(fonts/yellowtail-latin.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Yellowtail';src:url(fonts/yellowtail-latin-ext.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.brand-name{font-family:'Yellowtail','Playfair Display',cursive;font-size:27px;line-height:1.2;padding:2px 4px 0 0}
+.hero-title h1{font-family:'Yellowtail','Playfair Display',cursive;font-weight:400;font-size:clamp(58px,7.6vw,112px);line-height:1.18;letter-spacing:0;padding:4px 8px 6px 2px}
+.hero-title h1 em{font-style:normal}
+.foot-brand{font-family:'Yellowtail','Playfair Display',cursive;font-size:30px;line-height:1.25}
+@media (max-width:700px){
+  .brand-name{font-size:25px}
+  .hero-title h1{font-size:56px}
+}
+@media (max-width:370px){
+  .brand-name{font-size:23px}
+  .hero-title h1{font-size:50px}
+}
